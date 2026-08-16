@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ANIRUDH // DIGITAL REALITY</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020208;
+    color:#fff;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+    cursor:none;
+}
+
+/* ================= CUSTOM CURSOR ================= */
+
+.cursor{
+    position:fixed;
+    width:12px;
+    height:12px;
+    background:#00ffff;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:9999;
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 30px #00ffff;
+    transform:translate(-50%,-50%);
+}
+
+.cursor-ring{
+    position:fixed;
+    width:40px;
+    height:40px;
+    border:1px solid #00ffff;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:9998;
+    transform:translate(-50%,-50%);
+    transition:width .2s,height .2s;
+}
+
+/* ================= BACKGROUND ================= */
+
+.grid{
+    position:fixed;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(0,255,255,.05) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,255,255,.05) 1px,transparent 1px);
+    background-size:50px 50px;
+    transform:perspective(500px) rotateX(60deg) scale(2);
+    transform-origin:center bottom;
+    opacity:.25;
+    z-index:-5;
+    animation:gridMove 8s linear infinite;
+}
+
+@keyframes gridMove{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:0 50px;
+    }
+}
+
+.glow{
+    position:fixed;
+    width:400px;
+    height:400px;
+    border-radius:50%;
+    background:#7200ff;
+    filter:blur(180px);
+    opacity:.15;
+    pointer-events:none;
+    z-index:-3;
+}
+
+.glow2{
+    position:fixed;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:#00ffff;
+    filter:blur(150px);
+    opacity:.12;
+    right:0;
+    bottom:0;
+    z-index:-3;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:90%;
+    max-width:1200px;
+
+    padding:16px 25px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:rgba(5,5,15,.7);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(0,255,255,.2);
+    border-radius:15px;
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#00ffff;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#aaa;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00ffff;
+    text-shadow:0 0 10px #00ffff;
+}
+
+.nav-btn{
+    padding:10px 18px;
+    border:1px solid #00ffff;
+    color:#00ffff !important;
+    border-radius:5px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:120px 8%;
+}
+
+.hero-content{
+    max-width:1200px;
+    width:100%;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:60px;
+    align-items:center;
+}
+
+.system{
+    color:#00ffff;
+    font-family:monospace;
+    font-size:14px;
+    letter-spacing:4px;
+    margin-bottom:25px;
+}
+
+h1{
+    font-size:clamp(55px,8vw,110px);
+    line-height:.9;
+    letter-spacing:-5px;
+}
+
+h1 .line2{
+    color:transparent;
+    -webkit-text-stroke:1px #00ffff;
+}
+
+.gradient{
+    background:linear-gradient(
+        90deg,
+        #00ffff,
+        #7b2cff,
+        #ff00aa
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.typing{
+    margin-top:30px;
+    font-size:22px;
+    color:#aaa;
+    font-family:monospace;
+}
+
+.typing span{
+    color:#00ffff;
+}
+
+.description{
+    max-width:600px;
+    margin-top:20px;
+    color:#777;
+    line-height:1.8;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:35px;
+}
+
+.btn{
+    padding:15px 25px;
+    text-decoration:none;
+    color:#fff;
+    border-radius:5px;
+    transition:.3s;
+}
+
+.primary{
+    background:#00ffff;
+    color:#000;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(0,255,255,.4);
+}
+
+.secondary{
+    border:1px solid #333;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* ================= CYBER CORE ================= */
+
+.core{
+    width:330px;
+    height:330px;
+
+    margin:auto;
+
+    border:1px solid #00ffff;
+    border-radius:50%;
+
+    position:relative;
+
+    box-shadow:
+        0 0 30px #00ffff,
+        inset 0 0 40px rgba(0,255,255,.3);
+
+    animation:coreRotate 15s linear infinite;
+}
+
+.core::before{
+    content:"";
+    position:absolute;
+
+    width:230px;
+    height:230px;
+
+    border:1px solid #ff00aa;
+    border-radius:50%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:
+        0 0 30px #ff00aa;
+}
+
+.core::after{
+    content:"";
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    background:radial-gradient(
+        circle,
+        #fff,
+        #00ffff 30%,
+        #7200ff 60%,
+        transparent 70%
+    );
+
+    border-radius:50%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    box-shadow:0 0 50px #00ffff;
+}
+
+@keyframes coreRotate{
+    from{
+        transform:rotate(0deg);
+    }
+
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:120px 8%;
+}
+
+.title{
+    margin-bottom:60px;
+}
+
+.title small{
+    color:#00ffff;
+    font-family:monospace;
+    letter-spacing:3px;
+}
+
+.title h2{
+    font-size:55px;
+    margin-top:10px;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    min-height:260px;
+
+    padding:30px;
+
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.06),
+        rgba(255,255,255,.015)
+    );
+
+    border:1px solid rgba(255,255,255,.1);
+
+    position:relative;
+    overflow:hidden;
+
+    transition:.4s;
+
+    transform-style:preserve-3d;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    background:#00ffff;
+    filter:blur(100px);
+
+    opacity:0;
+
+    transition:.4s;
+}
+
+.card:hover{
+    transform:
+        perspective(700px)
+        rotateX(5deg)
+        rotateY(-5deg)
+        translateY(-10px);
+
+    border-color:#00ffff;
+
+    box-shadow:
+        0 20px 50px rgba(0,255,255,.15);
+}
+
+.card:hover::before{
+    opacity:.2;
+}
+
+.card-number{
+    color:#00ffff;
+    font-family:monospace;
+}
+
+.card-icon{
+    font-size:50px;
+    margin:25px 0;
+}
+
+.card h3{
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#777;
+    line-height:1.7;
+}
+
+/* ================= PROJECTS ================= */
+
+.projects{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.project{
+    height:350px;
+
+    position:relative;
+    overflow:hidden;
+
+    border:1px solid #222;
+
+    background:#080810;
+}
+
+.project-bg{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:100px;
+
+    background:
+        radial-gradient(
+            circle,
+            #172d40,
+            #050508 60%
+        );
+
+    transition:.5s;
+}
+
+.project:hover .project-bg{
+    transform:scale(1.15);
+}
+
+.project-info{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+
+    padding:30px;
+
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.95)
+    );
+}
+
+.project-info h3{
+    font-size:28px;
+}
+
+.project-info p{
+    color:#888;
+    margin-top:8px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    max-width:1000px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    border-top:1px solid #222;
+    border-bottom:1px solid #222;
+}
+
+.stat{
+    padding:40px 20px;
+    text-align:center;
+    border-right:1px solid #222;
+}
+
+.stat:last-child{
+    border-right:none;
+}
+
+.stat h3{
+    font-size:40px;
+    color:#00ffff;
+}
+
+.stat p{
+    color:#666;
+    margin-top:8px;
+}
+
+/* ================= CONTACT ================= */
+
+.contact{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+}
+
+.contact h2{
+    font-size:clamp(45px,7vw,80px);
+}
+
+.contact p{
+    color:#777;
+    margin:25px auto;
+    max-width:600px;
+    line-height:1.7;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:40px;
+    border-top:1px solid #171722;
+    color:#444;
+    font-family:monospace;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:850px){
+
+    body{
+        cursor:auto;
+    }
+
+    .cursor,
+    .cursor-ring{
+        display:none;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .hero-content{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .core{
+        width:250px;
+        height:250px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat{
+        border-bottom:1px solid #222;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="grid"></div>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+
+<!-- CURSOR -->
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        ANIRUDH<span>//</span>
+    </div>
+
+    <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+
+    <a href="#contact" class="nav-btn">
+        CONNECT
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div>
+
+            <div class="system">
+                SYSTEM ONLINE // 2026
+            </div>
+
+            <h1>
+                CREATE<br>
+                <span class="line2">THE</span>
+                <span class="gradient">FUTURE.</span>
+            </h1>
+
+            <div class="typing">
+                I AM A <span id="typing"></span>
+            </div>
+
+            <p class="description">
+                I build futuristic digital experiences,
+                experimental interfaces and websites that
+                feel like they came from another dimension.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary">
+                    ENTER MY WORLD →
+                </a>
+
+                <a href="#contact" class="btn secondary">
+                    CONTACT
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="core"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="title">
+
+        <small>// 01 ABOUT</small>
+
+        <h2>
+            NOT JUST A
+            <span class="gradient">DEVELOPER.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-number">
+                01
+            </div>
+
+            <div class="card-icon">
+                ⚡
+            </div>
+
+            <h3>Creative</h3>
+
+            <p>
+                I don't like ordinary designs.
+                I experiment with colors, animations
+                and futuristic interfaces.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-number">
+                02
+            </div>
+
+            <div class="card-icon">
+                🧠
+            </div>
+
+            <h3>Problem Solver</h3>
+
+            <p>
+                Every bug is a puzzle.
+                Every project is a new challenge.
+                I enjoy finding unusual solutions.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-number">
+                03
+            </div>
+
+            <div class="card-icon">
+                🚀
+            </div>
+
+            <h3>Future Focused</h3>
+
+            <p>
+                I continuously learn new technologies
+                and turn ideas into real digital products.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="title">
+
+        <small>// 02 SKILLS</small>
+
+        <h2>
+            MY
+            <span class="gradient">ARSENAL.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">🌐</div>
+
+            <h3>HTML</h3>
+
+            <p>
+                Semantic and structured websites.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🎨</div>
+
+            <h3>CSS</h3>
+
+            <p>
+                Animations, responsive layouts,
+                glassmorphism and futuristic UI.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">⚡</div>
+
+            <h3>JavaScript</h3>
+
+            <p>
+                Interactive experiences and
+                dynamic web applications.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">⚛️</div>
+
+            <h3>React</h3>
+
+            <p>
+                Modern component-based interfaces.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🟢</div>
+
+            <h3>Node.js</h3>
+
+            <p>
+                Powerful backend applications.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-icon">🐙</div>
+
+            <h3>Git</h3>
+
+            <p>
+                Version control and collaborative
+                development.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="title">
+
+        <small>// 03 PROJECTS</small>
+
+        <h2>
+            DIGITAL
+            <span class="gradient">EXPERIMENTS.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="projects">
+
+
+        <div class="project">
+
+            <div class="project-bg">
+                🧠
+            </div>
+
+            <div class="project-info">
+
+                <h3>AI Dashboard</h3>
+
+                <p>
+                    Futuristic artificial intelligence
+                    dashboard interface.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-bg">
+                🎮
+            </div>
+
+            <div class="project-info">
+
+                <h3>Gaming Hub</h3>
+
+                <p>
+                    Interactive gaming platform
+                    with cyberpunk UI.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-bg">
+                🎵
+            </div>
+
+            <div class="project-info">
+
+                <h3>Music Studio</h3>
+
+                <p>
+                    Digital music production
+                    interface for creators.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="project">
+
+            <div class="project-bg">
+                🌌
+            </div>
+
+            <div class="project-info">
+
+                <h3>Future OS</h3>
+
+                <p>
+                    Experimental futuristic operating
+                    system concept.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<section>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h3>15+</h3>
+            <p>Projects</p>
+        </div>
+
+        <div class="stat">
+            <h3>10K+</h3>
+            <p>Lines of Code</p>
+        </div>
+
+        <div class="stat">
+            <h3>∞</h3>
+            <p>Ideas</p>
+        </div>
+
+        <div class="stat">
+            <h3>24/7</h3>
+            <p>Learning</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="contact">
+
+        <div class="title">
+
+            <small>// 04 CONTACT</small>
+
+        </div>
+
+        <h2>
+            LET'S BUILD
+            <span class="gradient">
+                SOMETHING INSANE.
+            </span>
+        </h2>
+
+        <p>
+            Have a crazy idea?
+            Don't keep it inside your head.
+            Let's turn it into something people
+            can't stop looking at.
+        </p>
+
+        <a
+            href="mailto:your@email.com"
+            class="btn primary"
+        >
+            TRANSMIT MESSAGE →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    ANIRUDH // DIGITAL REALITY © 2026
+
+</footer>
+
+
+<script>
+
+/* ================= TYPING EFFECT ================= */
+
+const words = [
+    "WEB DEVELOPER",
+    "DESIGNER",
+    "CREATOR",
+    "PROBLEM SOLVER",
+    "DIGITAL ARTIST"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+const typing = document.getElementById("typing");
+
+function type(){
+
+    const word = words[wordIndex];
+
+    if(!deleting){
+
+        typing.textContent =
+            word.substring(0,charIndex + 1);
+
+        charIndex++;
+
+        if(charIndex === word.length){
+
+            deleting = true;
+
+            setTimeout(type,1500);
+
+            return;
+        }
+
+    }else{
+
+        typing.textContent =
+            word.substring(0,charIndex - 1);
+
+        charIndex--;
+
+        if(charIndex === 0){
+
+            deleting = false;
+
+            wordIndex++;
+
+            if(wordIndex === words.length){
+                wordIndex = 0;
+            }
+        }
+    }
+
+    setTimeout(
+        type,
+        deleting ? 50 : 100
+    );
+}
+
+type();
+
+
+/* ================= CUSTOM CURSOR ================= */
+
+const cursor =
+    document.querySelector(".cursor");
+
+const ring =
+    document.querySelector(".cursor-ring");
+
+document.addEventListener("mousemove",e=>{
+
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+
+    ring.style.left = e.clientX + "px";
+    ring.style.top = e.clientY + "px";
+
+});
+
+
+/* ================= CARD 3D EFFECT ================= */
+
+document.querySelectorAll(".card").forEach(card=>{
+
+    card.addEventListener("mousemove",e=>{
+
+        const rect =
+            card.getBoundingClientRect();
+
+        const x =
+            e.clientX - rect.left;
+
+        const y =
+            e.clientY - rect.top;
+
+        const centerX =
+            rect.width / 2;
+
+        const centerY =
+            rect.height / 2;
+
+        const rotateX =
+            (y - centerY) / 15;
+
+        const rotateY =
+            (centerX - x) / 15;
+
+        card.style.transform =
+            `perspective(700px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-10px)`;
+
+    });
+
+
+    card.addEventListener("mouseleave",()=>{
+
+        card.style.transform =
+            "perspective(700px) rotateX(0) rotateY(0)";
+
+    });
+
+});
+
+
+/* ================= MOUSE GLOW ================= */
+
+const glow =
+    document.querySelector(".glow");
+
+document.addEventListener("mousemove",e=>{
+
+    glow.style.left =
+        (e.clientX - 200) + "px";
+
+    glow.style.top =
+        (e.clientY - 200) + "px";
+
+});
+
+</script>
+
+</body>
+</html>
